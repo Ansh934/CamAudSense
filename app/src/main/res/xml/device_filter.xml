@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- This will allow any USB device to be detected -->
+    <usb-device />
+</resources>

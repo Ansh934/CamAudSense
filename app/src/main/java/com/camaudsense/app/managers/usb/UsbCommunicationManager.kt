@@ -1,4 +1,4 @@
-package com.camaudsense.app.usb
+package com.camaudsense.app.managers.usb
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -8,11 +8,13 @@ import android.content.IntentFilter
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbDeviceConnection
 import android.hardware.usb.UsbManager
+import android.os.Build
 import android.util.Log
 import com.hoho.android.usbserial.driver.UsbSerialPort
 import com.hoho.android.usbserial.driver.UsbSerialProber
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
+import java.io.File
 import java.nio.ByteBuffer
 
 class UsbCommunicationManager(private val context: Context) {
@@ -42,7 +44,7 @@ class UsbCommunicationManager(private val context: Context) {
             when (intent.action) {
                 ACTION_USB_PERMISSION -> {
                     synchronized(this) {
-                        val device: UsbDevice? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                        val device: UsbDevice? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice::class.java)
                         } else {
                             @Suppress("DEPRECATION")
@@ -56,7 +58,7 @@ class UsbCommunicationManager(private val context: Context) {
                     }
                 }
                 UsbManager.ACTION_USB_DEVICE_ATTACHED -> {
-                    val device: UsbDevice? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                    val device: UsbDevice? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice::class.java)
                     } else {
                         @Suppress("DEPRECATION")
@@ -80,7 +82,7 @@ class UsbCommunicationManager(private val context: Context) {
         }
 
         // Use version-appropriate receiver registration
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // Android 13+ requires the exported flag for custom broadcasts
             context.registerReceiver(usbReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -160,7 +162,7 @@ class UsbCommunicationManager(private val context: Context) {
         val timestamp = System.currentTimeMillis()
         val filename = "/sdcard/Download/camera${cameraIndex}_${timestamp}.raw"
         try {
-            java.io.File(filename).writeBytes(frameData)
+            File(filename).writeBytes(frameData)
             Log.d(TAG, "Saved camera $cameraIndex frame: ${frameData.size} bytes to $filename")
         } catch (e: Exception) {
             Log.e(TAG, "Error saving frame", e)
@@ -184,7 +186,7 @@ class UsbCommunicationManager(private val context: Context) {
         val timestamp = System.currentTimeMillis()
         val filename = "/sdcard/Download/audio_${timestamp}.raw"
         try {
-            java.io.File(filename).writeBytes(audioData)
+            File(filename).writeBytes(audioData)
             Log.d(TAG, "Saved audio data: ${audioData.size} bytes to $filename")
         } catch (e: Exception) {
             Log.e(TAG, "Error saving audio", e)

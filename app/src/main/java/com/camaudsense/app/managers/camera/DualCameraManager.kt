@@ -1,4 +1,4 @@
-package com.camaudsense.app.camera
+package com.camaudsense.app.managers.camera
 
 import android.content.Context
 import android.graphics.ImageFormat
@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.util.Log
 import android.view.Surface
+import com.camaudsense.app.constant.MY_TAG
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -66,6 +67,8 @@ class DualCameraManager(
                 val facing = characteristics.get(CameraCharacteristics.LENS_FACING)
                 if (facing == CameraCharacteristics.LENS_FACING_BACK) {
                     rearCameras.add(cameraId)
+                    Log.d(MY_TAG,cameraId)
+
                 }
             }
             

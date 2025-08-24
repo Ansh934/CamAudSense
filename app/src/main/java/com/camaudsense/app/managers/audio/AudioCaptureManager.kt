@@ -1,4 +1,4 @@
-package com.camaudsense.app.audio
+package com.camaudsense.app.managers.audio
 
 import android.media.AudioFormat
 import android.media.AudioRecord

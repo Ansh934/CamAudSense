@@ -3,9 +3,9 @@ package com.camaudsense.app.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.camaudsense.app.audio.AudioCaptureManager
-import com.camaudsense.app.camera.DualCameraManager
-import com.camaudsense.app.usb.UsbCommunicationManager
+import com.camaudsense.app.managers.audio.AudioCaptureManager
+import com.camaudsense.app.managers.camera.DualCameraManager
+import com.camaudsense.app.managers.usb.UsbCommunicationManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

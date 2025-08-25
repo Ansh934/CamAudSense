@@ -197,7 +197,7 @@ def main():
     # On Linux: "/dev/ttyUSB0", "/dev/ttyACM0", etc.
     # On macOS: "/dev/cu.usbserial-xxx"
     
-    COM_PORT = "/dev/ttyUSB0"  # Update this!
+    COM_PORT = "/dev/ttyACM0"  # Update this!
     
     receiver = USBStreamReceiver(COM_PORT)
     

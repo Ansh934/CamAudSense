@@ -41,7 +41,16 @@ class StreamingViewModel(application: Application) : AndroidViewModel(applicatio
     
     private fun initializeManagers() {
         // Initialize USB communication manager
-        usbCommunicationManager = UsbCommunicationManager(getApplication())
+        usbCommunicationManager = UsbCommunicationManager(getApplication()) { it ->
+            // USB connection state changed
+            viewModelScope.launch {
+                if (!it) {
+                    // If USB disconnected, stop streaming
+                    stopStreaming()
+                }
+            }
+            updateStreamingState(usbConnected = it)
+        }
         usbCommunicationManager.initialize()
         
         // Initialize dual camera manager
@@ -103,25 +112,25 @@ class StreamingViewModel(application: Application) : AndroidViewModel(applicatio
     fun stopStreaming() {
         viewModelScope.launch {
             try {
-                // Stop audio recording
+//                dualCameraManager.stopCapture()
                 audioCaptureManager.stopRecording()
                 
-                // Close cameras
-                dualCameraManager.closeCamera()
-                dualCameraManager.stopBackgroundThread()
-                
-                updateStreamingState(
-                    isStreaming = false,
-                    cameraConnected = false,
-                    audioRecording = false
-                )
-                
+                updateStreamingState(isStreaming = false, cameraConnected = false, audioRecording = false)
             } catch (e: Exception) {
-                updateStreamingState(lastError = "Failed to stop streaming: ${e.message}")
+                updateStreamingState(lastError = "Error stopping streaming: ${e.message}")
             }
         }
     }
-    
+
+    // Add method to trigger USB diagnostics
+    fun refreshUsbDevices() {
+        usbCommunicationManager.refreshDevices()
+    }
+
+    fun testUsbSupport() {
+        usbCommunicationManager.testUsbHostSupport()
+    }
+
     fun clearError() {
         updateStreamingState(lastError = null)
     }
